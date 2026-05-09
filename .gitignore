@@ -1,0 +1,7 @@
+node_modules/
+.wine32-build/
+dist/win-unpacked/
+dist/*.blockmap
+*.log
+.DS_Store
+Thumbs.db
