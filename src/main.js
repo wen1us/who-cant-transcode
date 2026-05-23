@@ -20,7 +20,8 @@ function createWindow() {
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false, sandbox: false }
   });
   mainWindow.setMenuBarVisibility(false);
-  mainWindow.loadFile(path.join(__dirname, '..', 'index.html'));
+  const rendererPage = path.join(__dirname, '..', 'renderer-dist', 'index.html');
+  mainWindow.loadFile(rendererPage);
 }
 app.whenReady().then(createWindow);
 app.on('window-all-closed', () => { if (process.platform !== 'darwin') app.quit(); });
@@ -104,6 +105,7 @@ ipcMain.handle('dialog:selectOutput', async () => {
   if (!res.canceled && res.filePaths[0]) outputDir = res.filePaths[0];
   return outputDir;
 });
+ipcMain.handle('settings:getOutputDir', async () => outputDir);
 ipcMain.handle('shell:openOutput', async (_event, dir) => { const target = dir || outputDir; fs.mkdirSync(target, { recursive:true }); await shell.openPath(target); return target; });
 ipcMain.handle('transcode:start', async (_event, payload) => { cancelled = false; outputDir = payload.outputDir || outputDir; queue = (payload.items || []).map(x => ({ id:x.id, path:x.path, duration:x.duration || null })); if (!queue.length) throw new Error('没有可转换的视频'); if (!currentProcess) runNext(); return true; });
 ipcMain.handle('transcode:pause', async () => setPaused(true));

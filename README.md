@@ -1,59 +1,144 @@
 # 谁还不会转码
 
-一个面向 Windows 10 64 位的傻瓜式视频转码工具：把常见视频格式转换为 MP4。
+`谁还不会转码` 是一个供个人使用的 Windows 10 x64 桌面视频转码工具。它把常见视频文件批量转换为兼容性较好的 MP4，内置 FFmpeg，不要求用户另外安装编码器，也不要求理解复杂参数。
 
-> 感谢 FFmpeg 项目。没有 FFmpeg，这个小工具就不会这么简单可靠。
+当前版本：`1.1.0`
 
-## 下载 / 运行
+项目仓库：<https://github.com/wen1us/who-cant-transcode>
 
-已编译好的无密码版可执行文件在：
+## 适合什么场景
+
+- 手机、相机或下载的视频格式不统一，希望统一转换成 MP4。
+- 需要一次加入多个文件或一个文件夹，按顺序处理，不想反复手动导出。
+- 希望在本机离线处理视频，不上传到第三方在线网站。
+- 只需要一套稳妥、易播放的固定参数，而不是专业剪辑软件的大量选项。
+
+## 下载与运行
+
+已编译的 Windows 便携版发布在 GitHub Releases 页面：
+
+<https://github.com/wen1us/who-cant-transcode/releases>
+
+`v1.1.0` 对应文件名：
 
 ```text
-dist/谁还不会转码-1.0.0-win10-x64-i5-8th-no-password.exe
+谁还不会转码-1.1.0-win10-x64-personal.exe
 ```
 
-运行平台：
+运行要求：
 
-- Windows 10 64 位
-- 面向 Intel i5 第八代处理器做了稳妥参数配置
-- 绿色便携版，无需安装
+- Windows 10 64 位或更新的 64 位 Windows 系统。
+- 便携版，无需安装；下载完成后直接双击运行。
+- 第一次运行如遇 Windows SmartScreen 提示，这是因为个人版未购买代码签名证书；请仅从本仓库 Releases 下载，并自行确认文件校验值。
 
-## 功能
+`v1.1.0` 便携包 SHA-256：
 
-- 添加单个视频
-- 添加整个文件夹中的视频
-- 支持拖拽添加视频
-- 选择输出路径
-- 打开输出路径
-- 单个视频清除
-- 清空列表
-- 开始转换
-- 暂停 / 继续
-- 单个视频进度条
-- 总进度条
-- 单个视频剩余时间
-- 总剩余时间
-- 已添加视频数量统计
-- 开始 / 完成 / 错误音效
-- 使用说明弹窗
-- 开源协议弹窗
+```text
+f0b801159efee1bcdcb3b8717c351ab9d4fa8582719c5bb67c5e13febdb3b9ea
+```
 
-## 默认转码参数
+在 PowerShell 中核验下载文件：
 
-本软件参数固定，不需要用户手动配置：
+```powershell
+Get-FileHash .\谁还不会转码-1.1.0-win10-x64-personal.exe -Algorithm SHA256
+```
 
-- 输出格式：MP4
-- 视频编码：H.264 / x264 / libx264
-- 视频码率：1000 kbps
-- 音频编码：LC-AAC
-- 音频码率：128 kbps
-- 像素格式：yuv420p
-- MP4 优化：faststart
-- x264 preset：medium
-- H.264 profile：high
-- H.264 level：4.1
+## 界面说明
 
-实际 FFmpeg 参数核心如下：
+### 首页结构
+
+界面采用温暖的岛屿主题视觉，由以下区域组成：
+
+1. 顶部标题区：左侧为打字机效果的应用标题，右侧显示日夜模式开关与英文 HUD 时间组件。
+2. 左侧状态区：展示当前任务总数、已完成数量、剩余时间，以及固定输出方案入口。
+3. 准备区：用按钮选择视频来源与输出目录；“带什么来转换？”和“存到哪里？”会循环打字提示。
+4. 拖拽区：支持把视频直接拖入应用；原创状态插画会在等待、转换与完成时切换反馈。
+5. 转换清单：显示每个文件的大小、任务状态、进度和剩余时间。添加大量视频时该区域会独立滚动，不会被底部操作栏遮挡。
+6. 底部控制区：显示总进度，提供使用说明、开源规则、暂停、取消和开始转换操作。
+
+### 白天与夜间模式
+
+- 每天 `06:00` 至 `18:59` 默认显示白天模式。
+- 每天 `19:00` 至次日 `05:59` 默认显示夜间模式。
+- 可通过右上角 `Switch` 手动切换，手动切换后当前运行期间保持用户选择。
+
+### 状态反馈
+
+- 队列为空时，拖拽区引导添加视频。
+- 已加入任务但尚未开始时，主按钮提示可以开始转换。
+- 转换进行时，文件进度条、主按钮和状态插画提供轻量动态反馈。
+- 全部完成后，页面会显示完成结果卡，可直接打开输出文件夹或开始新任务。
+
+## 功能列表
+
+### 文件与任务管理
+
+- 选择一个或多个视频文件。
+- 选择文件夹并递归加入其中的支持视频文件。
+- 拖拽视频文件加入队列。
+- 选择输出目录并打开输出目录。
+- 从尚未运行的队列移除单个视频，或清空任务清单。
+- 多任务按队列顺序转换，避免个人电脑同时编码过多任务而卡顿。
+
+### 转换控制与反馈
+
+- 开始转换、暂停、继续、取消。
+- 每个视频显示当前转换进度与预计剩余时间。
+- 显示整批任务总进度、完成数量和汇总剩余时间。
+- 开始、完成与错误音效提示。
+- 转换失败时弹窗提示错误信息，便于定位不兼容文件。
+
+### 帮助与许可
+
+- 应用内置使用说明弹窗。
+- 应用内置开源规则弹窗。
+- 发布包中包含 `OPEN_SOURCE_NOTICES.txt`，用于说明核心依赖与内置 FFmpeg 来源。
+
+## 使用方法
+
+1. 启动 `谁还不会转码-1.1.0-win10-x64-personal.exe`。
+2. 点击“添加视频”选择一个或多个文件，或点击“添加文件夹”批量加入视频。
+3. 也可将视频文件直接拖入中部虚线区域。
+4. 在“输出位置”卡片中点击“选择输出路径”。如果不更改，默认路径为当前用户目录下的 `Videos/Converted/MP4`。
+5. 检查转换清单后点击“开始转换”。
+6. 转换中可点击“暂停”临时暂停当前 FFmpeg 进程，点击“继续”恢复；点击“取消”会终止当前批次。
+7. 全部任务完成后，点击结果卡或底部入口中的“打开文件夹”查看 MP4 文件。
+
+## 支持的视频格式
+
+可导入的扩展名：
+
+- `.avi`
+- `.mkv`
+- `.mov`
+- `.flv`
+- `.wmv`
+- `.webm`
+- `.mp4`
+- `.m4v`
+- `.mpeg`
+- `.mpg`
+- `.ts`
+
+输出格式统一为 `.mp4`。如果输出目录内已有同名文件，程序自动追加数字后缀，例如 `video_1.mp4`，不会直接覆盖原文件。
+
+## 默认转码配方
+
+此个人版采用固定方案，目标是保持操作简单与播放兼容性稳定：
+
+| 项目 | 设置 |
+| --- | --- |
+| 容器 | MP4 |
+| 视频编码器 | H.264 / `libx264` |
+| 视频码率 | `1000k` |
+| 预设 | `medium` |
+| H.264 Profile / Level | `high` / `4.1` |
+| 像素格式 | `yuv420p` |
+| 音频编码器 | AAC-LC / FFmpeg `aac` |
+| 音频码率 | `128k` |
+| 网页/移动播放优化 | `+faststart` |
+
+核心 FFmpeg 参数：
 
 ```bash
 ffmpeg -i input \
@@ -64,100 +149,148 @@ ffmpeg -i input \
   -movflags +faststart output.mp4
 ```
 
-## 使用方法
+说明：当前版本优先提供简单、稳定的日常转码体验。若以后需要保留原始清晰度、自定义码率、硬件加速或字幕轨处理，应作为独立功能扩展，并同时补充测试。
 
-1. 打开软件。
-2. 点击「添加单个视频」选择一个或多个视频。
-3. 或点击「添加文件夹」批量导入一个文件夹内的视频。
-4. 也可以直接把视频拖到软件中间的虚线框里。
-5. 点击「选择输出路径」设置 MP4 保存目录。
-6. 点击「开始转换」。
-7. 转换中可以点击「暂停」，再次点击可继续。
-8. 转换完成后，点击「打开输出路径」查看生成的 MP4 文件。
+## 技术架构
 
-## 支持格式
+### 主要技术
 
-输入支持常见视频格式，例如：
+- Electron：桌面窗口、文件选择、IPC 和便携应用封装。
+- React 18 + Vite：`renderer/` 下的现代界面渲染与生产构建。
+- `animal-island-ui@^0.9.4`：个人非商业使用场景下的视觉组件与主题基础，可从 npm 安装以保证仓库可复现构建。
+- FFmpeg：实际音视频编码工作，由便携包内的 Windows 可执行文件完成。
+- electron-builder：生成 Windows x64 portable exe。
 
-- AVI
-- MKV
-- MOV
-- FLV
-- WMV
-- WEBM
-- MP4
-- M4V
-- MPEG / MPG
-- TS
+### 目录结构
 
-输出统一为：
+```text
+.
+├── renderer/                 # React UI 源码
+│   ├── index.html
+│   └── src/
+│       ├── App.jsx           # 页面、任务交互与 IPC 状态联动
+│       ├── main.jsx          # React 入口
+│       └── styles.css        # 日夜主题、布局与动画样式
+├── src/
+│   ├── main.js               # Electron 主进程、FFmpeg 队列、文件系统操作
+│   └── preload.js            # 安全暴露给渲染层的 IPC API
+├── OPEN_SOURCE_NOTICES.txt   # 随发布包分发的依赖/许可说明
+├── BUILD_NOTES.md            # 打包说明与参数摘要
+├── CHANGELOG.md              # 版本更新记录
+├── vite.config.mjs           # UI 生产构建配置
+└── package.json              # 脚本、依赖和 electron-builder 配置
+```
 
-- MP4
+### 数据与隐私
 
-## 技术栈
-
-- Electron
-- Node.js
-- FFmpeg
-- electron-builder
+- 视频处理在用户本机执行，不上传视频文件。
+- 程序仅在用户选择的输出目录写入转换结果。
+- 应用不包含账号系统、遥测上传或云端同步功能。
 
 ## 本地开发
 
-安装依赖：
+### 环境准备
+
+推荐环境：
+
+- Node.js 20 LTS 或兼容版本。
+- npm。
+- 若只开发界面，可在 Linux/macOS/Windows 环境使用 Vite 构建。
+- 若需要生成 Windows 发布包，可在 Windows 构建，或在可运行 electron-builder Windows 目标流程的 Linux 环境交叉构建。
+
+在 Windows 上安装依赖：
+
+```bash
+npm install
+```
+
+本项目将 Windows 版 FFmpeg 作为运行依赖。若在 Linux 上交叉构建 Windows 发行包，npm 会因平台检查阻止安装，需要使用：
 
 ```bash
 npm install --force
 ```
 
-启动开发版：
+构建 React 渲染层：
+
+```bash
+npm run build:renderer
+```
+
+启动 Electron 应用进行本机测试：
 
 ```bash
 npm start
 ```
 
-构建 Windows 10 x64 便携版：
+生成 Windows 10 x64 便携版：
 
 ```bash
 npm run dist:win
 ```
 
-如果在 Linux 上交叉构建 Windows exe，并且需要写入 exe 图标资源，需要安装 Wine：
+输出文件默认位于：
 
-```bash
-sudo dpkg --add-architecture i386
-sudo apt update
-sudo apt install -y wine wine32:i386 wine64
+```text
+dist/谁还不会转码-1.1.0-win10-x64-personal.exe
 ```
 
-然后构建：
+### 构建说明
 
-```bash
-WINEPREFIX="$PWD/.wine32-build" WINEARCH=win32 npm run dist:win
-```
+- 发布包将 `renderer-dist/`、主进程代码、音效、图标与 `OPEN_SOURCE_NOTICES.txt` 封装到应用资源中。
+- FFmpeg 作为额外资源放入 `resources/bin/ffmpeg.exe`，应用运行时优先使用该内置文件。
+- 当前 Linux 构建配置禁用了 Windows 资源编辑和代码签名，因此便携 exe 可能使用 Electron 默认可执行图标，也不会显示受信任发布者签名。
+- 二进制发布包体积较大，不应直接提交进 Git 历史；请使用 GitHub Releases 附件进行分发。
 
-## 开源协议
+## 发布流程
 
-本项目采用 **GNU General Public License v3.0 only** 开源。
+建议的 `v1.1.0` 发布步骤：
 
-详见 [LICENSE](./LICENSE)。
+1. 完成源码修改并运行 `npm run build:renderer`。
+2. 运行 `npm run dist:win` 生成便携版。
+3. 在可用 Windows 10 机器上执行一次启动、选取文件、转码、暂停/继续和打开目录的验收测试。
+4. 计算 exe 的 SHA-256 并记录在 Release 说明中。
+5. 提交源码与文档到 `main`。
+6. 创建 GitHub Release，将 exe 作为 Release Asset 上传，不把大型二进制提交到 Git 仓库。
 
-## FFmpeg 致谢与协议说明
+## 开源与第三方说明
 
-本软件基于 FFmpeg 完成音视频转码能力，向 FFmpeg 项目及其贡献者致谢。
+本项目代码以 **GNU General Public License v3.0 only** 发布，详见 [LICENSE](./LICENSE)。
 
-- FFmpeg 官网：https://ffmpeg.org/
-- FFmpeg License 说明：https://ffmpeg.org/legal.html
+### FFmpeg
 
-本项目打包的 Windows FFmpeg 二进制来自 `@ffmpeg-installer/win32-x64`，该包声明协议为 GPLv3。因此本项目使用 GPL-3.0-only 发布。
+本应用通过 FFmpeg 完成转换，发布包内置的 Windows 二进制来自 `@ffmpeg-installer/win32-x64`。该 npm 包声明为 GPLv3，因此应用发行包按 GPL-3.0-only 提供相应开源说明。
 
-请注意：不同 FFmpeg 编译配置可能对应 LGPL 或 GPL。本项目随 exe 打包的 FFmpeg 二进制按其上游 npm 包声明以 GPLv3 对待。
+- FFmpeg 官网：<https://ffmpeg.org/>
+- FFmpeg 法律/许可说明：<https://ffmpeg.org/legal.html>
 
-## 关于 Nero AAC Encoder
+### Electron 与 React
 
-早期界面原型中提到过 Nero Encoder。由于 Nero AAC Encoder 并非 FFmpeg 的开源内置组件，且有独立许可/分发限制，本公开版本不打包 Nero AAC Encoder。当前实现使用 FFmpeg 内置 AAC 编码器输出 LC-AAC 音频。
+桌面容器与渲染层使用 Electron、React 与 Vite。各项目版权及许可归原作者所有，具体版本与依赖树以 `package-lock.json` 为准。
+
+### animal-island-ui
+
+`v1.1.0` 的界面使用 `animal-island-ui` 构建。按照该组件库项目说明，本应用版本定位为个人、学习研究和非商业用途。若计划将软件收费发布、商用分发或用于商业服务，应先重新审查组件库许可及视觉资产授权范围。
+
+### Nero AAC Encoder
+
+本项目不包含 Nero AAC Encoder。它并非 FFmpeg 的开源内置组件，并有独立许可与分发约束；当前软件使用 FFmpeg 内置 AAC 编码器输出 LC-AAC 音频。
+
+## 版本记录
+
+详细变更见 [CHANGELOG.md](./CHANGELOG.md)。
+
+- `1.1.0`：以 `animal-island-ui` 重做界面，新增日夜模式、循环打字提示、滚动队列、完成结果反馈和详细开源说明。
+- `1.0.0`：初始 Windows 便携版，提供基本视频队列与固定 MP4 转码能力。
+
+## 已知限制
+
+- 当前编码参数固定，不支持 GUI 内调整分辨率、码率、编码器或字幕处理。
+- 当前任务按顺序处理，未提供并行转换。
+- Linux 构建环境无法替代 Windows 10 实机验收；发布前仍建议在 Windows 上跑一次完整流程。
+- 未配置商业代码签名证书，Windows 可能显示未知发布者提示。
 
 ## 版权
 
-Copyright © 2026 Bowen Inc. 保留所有权利。
+Copyright (c) 2026 Bowen Inc.
 
-本项目在 GPL-3.0-only 条款下开放源代码。
+本项目在 GPL-3.0-only 许可下开放源代码，第三方依赖与资源仍受其各自许可证和使用条款约束。

@@ -1,0 +1,31 @@
+谁还不会转码 - Open Source Notices
+Version 1.1.0
+
+This personal-use desktop application includes open-source software.
+
+FFmpeg
+------
+Bundled binary: resources/bin/ffmpeg.exe
+Package source: @ffmpeg-installer/win32-x64 4.1.0
+Package-declared license: GNU General Public License version 3 (GPLv3)
+Project website: https://ffmpeg.org/
+License text: https://www.gnu.org/licenses/gpl-3.0.txt
+Source code information: https://ffmpeg.org/download.html
+
+Electron
+--------
+This application uses Electron. Electron and the Chromium/Node.js components
+shipped with it retain their applicable licenses. The packaged application
+also contains Electron's license notice files.
+Project website: https://www.electronjs.org/
+
+animal-island-ui
+----------------
+The renderer was built using animal-island-ui for personal, non-commercial
+use in accordance with the project's README usage restriction.
+Project repository: https://github.com/guokaigdg/animal-island-ui
+
+Application
+-----------
+Package metadata declares this application as GPL-3.0-only. This build is
+intended for the author's personal, non-commercial use.
