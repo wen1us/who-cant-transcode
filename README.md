@@ -19,11 +19,13 @@
 
 <https://github.com/wen1us/who-cant-transcode/releases>
 
-`v1.1.0` 对应文件名：
+`v1.1.0` 的 GitHub Release 下载附件名：
 
 ```text
-谁还不会转码-1.1.0-win10-x64-personal.exe
+who-cant-transcode-1.1.0-win10-x64-personal.exe
 ```
+
+本地执行构建脚本时，生成文件名仍为 `谁还不会转码-1.1.0-win10-x64-personal.exe`；Release 采用英文附件名以保证 GitHub 下载链接在不同系统中稳定显示。
 
 运行要求：
 
@@ -40,7 +42,7 @@ f0b801159efee1bcdcb3b8717c351ab9d4fa8582719c5bb67c5e13febdb3b9ea
 在 PowerShell 中核验下载文件：
 
 ```powershell
-Get-FileHash .\谁还不会转码-1.1.0-win10-x64-personal.exe -Algorithm SHA256
+Get-FileHash .\who-cant-transcode-1.1.0-win10-x64-personal.exe -Algorithm SHA256
 ```
 
 ## 界面说明

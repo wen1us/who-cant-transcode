@@ -65,8 +65,10 @@
 ### 发布文件
 
 ```text
-谁还不会转码-1.1.0-win10-x64-personal.exe
+who-cant-transcode-1.1.0-win10-x64-personal.exe
 ```
+
+说明：本地构建产物使用中文应用名；GitHub Release 附件使用上述英文名，避免下载链接中文件名被平台规范化处理。
 
 SHA-256：
 
