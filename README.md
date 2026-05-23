@@ -19,6 +19,11 @@
 
 <https://github.com/wen1us/who-cant-transcode/releases>
 
+可用版本：
+
+- 最新版 `v1.1.0`：岛屿主题新界面、日夜模式、滚动队列与完整帮助信息。[前往下载](https://github.com/wen1us/who-cant-transcode/releases/tag/v1.1.0)
+- 历史版 `v1.0.0`：原始界面与基础转码功能，供需要旧版外观或回退时使用。[前往下载](https://github.com/wen1us/who-cant-transcode/releases/tag/v1.0.0)
+
 `v1.1.0` 的 GitHub Release 下载附件名：
 
 ```text
@@ -271,7 +276,12 @@ dist/谁还不会转码-1.1.0-win10-x64-personal.exe
 
 ### animal-island-ui
 
-`v1.1.0` 的界面使用 `animal-island-ui` 构建。按照该组件库项目说明，本应用版本定位为个人、学习研究和非商业用途。若计划将软件收费发布、商用分发或用于商业服务，应先重新审查组件库许可及视觉资产授权范围。
+`v1.1.0` 的界面使用 `animal-island-ui` 构建。感谢项目作者 [guokaigdg](https://github.com/guokaigdg) 开源这套自然、轻松而完整的 React UI 组件库，本次重制中的 `Button`、`Card`、`Switch`、`Modal`、`Time`、`Typewriter` 等界面基础能力均受益于该项目。
+
+- 项目仓库：<https://github.com/guokaigdg/animal-island-ui>
+- npm 包：<https://www.npmjs.com/package/animal-island-ui>
+
+按照该组件库项目说明，本应用版本定位为个人、学习研究和非商业用途。若计划将软件收费发布、商用分发或用于商业服务，应先重新审查组件库许可及视觉资产授权范围。
 
 ### Nero AAC Encoder
 
@@ -282,7 +292,7 @@ dist/谁还不会转码-1.1.0-win10-x64-personal.exe
 详细变更见 [CHANGELOG.md](./CHANGELOG.md)。
 
 - `1.1.0`：以 `animal-island-ui` 重做界面，新增日夜模式、循环打字提示、滚动队列、完成结果反馈和详细开源说明。
-- `1.0.0`：初始 Windows 便携版，提供基本视频队列与固定 MP4 转码能力。
+- `1.0.0`：初始 Windows 便携版，提供基本视频队列与固定 MP4 转码能力；历史安装包已恢复到 GitHub Releases 下载页。
 
 ## 已知限制
 

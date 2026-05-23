@@ -25,6 +25,9 @@ The renderer was built using animal-island-ui for personal, non-commercial
 use in accordance with the project's README usage restriction.
 Project repository: https://github.com/guokaigdg/animal-island-ui
 
+Acknowledgement: Thanks to guokaigdg and the animal-island-ui contributors
+for making the React component library available to personal projects.
+
 Application
 -----------
 Package metadata declares this application as GPL-3.0-only. This build is

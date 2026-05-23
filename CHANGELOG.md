@@ -45,6 +45,7 @@
 - 使用 `electron-builder` 生成 Windows 10 x64 portable 包，FFmpeg 作为 `resources/bin/ffmpeg.exe` 随应用提供。
 - 便携包文件名更新为 `谁还不会转码-1.1.0-win10-x64-personal.exe`。
 - 由于发布包超过 GitHub 单文件提交限制，从本版本起二进制通过 GitHub Releases 附件发布，不再提交进源码历史。
+- 感谢 [guokaigdg/animal-island-ui](https://github.com/guokaigdg/animal-island-ui) 项目提供本次界面重制所使用的组件与视觉基础。
 
 ### 未改变的转码行为
 
@@ -84,3 +85,4 @@ f0b801159efee1bcdcb3b8717c351ab9d4fa8582719c5bb67c5e13febdb3b9ea
 - 支持选择视频、文件夹导入、拖拽导入、输出目录设置、暂停/继续、取消与查看进度。
 - 使用 FFmpeg 固定方案输出通用 MP4 文件。
 - 发布文件当时直接保存在仓库 `dist/` 中；从 `1.1.0` 起迁移为 Releases 附件分发。
+- 为保证旧版仍可获取，`1.0.0` 安装包现已作为独立 GitHub Release 附件继续提供下载。
