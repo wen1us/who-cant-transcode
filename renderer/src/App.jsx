@@ -14,6 +14,7 @@ import {
 
 const bridge = window.BowenTranscoder;
 const VIDEO_EXTENSIONS = /\.(avi|mkv|mov|flv|wmv|webm|mp4|m4v|mpeg|mpg|ts)$/i;
+const VERSION = '1.1.1';
 
 function isDaylight(date = new Date()) {
   const minute = date.getHours() * 60 + date.getMinutes();
@@ -100,6 +101,21 @@ function RecipeContent() {
       <p>视频：H.264 / libx264 / 1000 kbps / High Profile / Level 4.1</p>
       <p>音频：AAC-LC / 128 kbps</p>
       <p>兼容：Windows、手机、网页和多数电视播放器。</p>
+    </div>
+  );
+}
+
+function UpdateHistoryContent() {
+  return (
+    <div className="modal-copy history-copy">
+      <p className="modal-lead">v1.1.1 - 2026-05-24</p>
+      <p>优化最大化时顶部操作区，视频来源与输出路径卡片更均衡地铺满横向空间。</p>
+      <p>优化窗口非最大化布局，底部控制栏会自动换行，转换清单保留更稳定的滚动空间。</p>
+      <p>新增“更新历史”入口，可在软件内直接查看版本变化。</p>
+      <p className="modal-lead">v1.1.0 - 2026-05-23</p>
+      <p>使用 React、Vite 与 animal-island-ui 重制岛屿主题界面，加入日夜模式、打字机标题、循环提示、滚动队列、完成结果卡和应用内说明。</p>
+      <p className="modal-lead">v1.0.0 - 2026-05-10</p>
+      <p>首次公开版本，提供 Windows 10 x64 便携应用、视频/文件夹导入、拖拽导入、暂停继续和固定 MP4 转码方案。</p>
     </div>
   );
 }
@@ -381,7 +397,17 @@ export default function App() {
             >
               <Icon name="icon-diy" size={22} /><span>开源规则</span>
             </Card>
-            <span className="version">个人版 v1.1.0</span>
+            <Card
+              className="utility-card"
+              color="app-blue"
+              role="button"
+              tabIndex={0}
+              onClick={() => setModal({ title: '更新历史', body: <UpdateHistoryContent /> })}
+              onKeyDown={(event) => event.key === 'Enter' && setModal({ title: '更新历史', body: <UpdateHistoryContent /> })}
+            >
+              <Icon name="icon-chat" size={22} /><span>更新历史</span>
+            </Card>
+            <span className="version">个人版 v{VERSION}</span>
           </div>
           <div className="overall">
             <div><span>总进度 · 剩余 {formatTime(remaining)}</span><strong>{Math.round(overall)}%</strong></div>

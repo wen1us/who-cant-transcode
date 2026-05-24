@@ -1,7 +1,7 @@
 {
   "name": "bowen-transcoder",
   "productName": "谁还不会转码",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Windows 10 x64 video transcoder based on FFmpeg.",
   "main": "src/main.js",
   "author": "Bowen Inc.",

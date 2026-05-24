@@ -2,7 +2,7 @@
 
 `谁还不会转码` 是一个供个人使用的 Windows 10 x64 桌面视频转码工具。它把常见视频文件批量转换为兼容性较好的 MP4，内置 FFmpeg，不要求用户另外安装编码器，也不要求理解复杂参数。
 
-当前版本：`1.1.0`
+当前版本：`1.1.1`
 
 项目仓库：<https://github.com/wen1us/who-cant-transcode>
 
@@ -21,16 +21,17 @@
 
 可用版本：
 
-- 最新版 `v1.1.0`：岛屿主题新界面、日夜模式、滚动队列与完整帮助信息。[前往下载](https://github.com/wen1us/who-cant-transcode/releases/tag/v1.1.0)
+- 最新版 `v1.1.1`：优化窗口布局、底部控制栏、转换清单滚动空间，并新增应用内更新历史。[前往下载](https://github.com/wen1us/who-cant-transcode/releases/tag/v1.1.1)
+- `v1.1.0`：岛屿主题新界面、日夜模式、滚动队列与完整帮助信息。[前往下载](https://github.com/wen1us/who-cant-transcode/releases/tag/v1.1.0)
 - 历史版 `v1.0.0`：原始界面与基础转码功能，供需要旧版外观或回退时使用。[前往下载](https://github.com/wen1us/who-cant-transcode/releases/tag/v1.0.0)
 
-`v1.1.0` 的 GitHub Release 下载附件名：
+`v1.1.1` 的 GitHub Release 下载附件名：
 
 ```text
-who-cant-transcode-1.1.0-win10-x64-personal.exe
+who-cant-transcode-1.1.1-win10-x64-personal.exe
 ```
 
-本地执行构建脚本时，生成文件名仍为 `谁还不会转码-1.1.0-win10-x64-personal.exe`；Release 采用英文附件名以保证 GitHub 下载链接在不同系统中稳定显示。
+本地执行构建脚本时，生成文件名仍为 `谁还不会转码-1.1.1-win10-x64-personal.exe`；Release 采用英文附件名以保证 GitHub 下载链接在不同系统中稳定显示。
 
 运行要求：
 
@@ -38,16 +39,16 @@ who-cant-transcode-1.1.0-win10-x64-personal.exe
 - 便携版，无需安装；下载完成后直接双击运行。
 - 第一次运行如遇 Windows SmartScreen 提示，这是因为个人版未购买代码签名证书；请仅从本仓库 Releases 下载，并自行确认文件校验值。
 
-`v1.1.0` 便携包 SHA-256：
+`v1.1.1` 便携包 SHA-256：
 
 ```text
-f0b801159efee1bcdcb3b8717c351ab9d4fa8582719c5bb67c5e13febdb3b9ea
+6164924113cd835b6ec4501bfe8766e27a1d09febdd69d65da8dae08ca1c7797
 ```
 
 在 PowerShell 中核验下载文件：
 
 ```powershell
-Get-FileHash .\who-cant-transcode-1.1.0-win10-x64-personal.exe -Algorithm SHA256
+Get-FileHash .\who-cant-transcode-1.1.1-win10-x64-personal.exe -Algorithm SHA256
 ```
 
 ## 界面说明
@@ -61,7 +62,13 @@ Get-FileHash .\who-cant-transcode-1.1.0-win10-x64-personal.exe -Algorithm SHA256
 3. 准备区：用按钮选择视频来源与输出目录；“带什么来转换？”和“存到哪里？”会循环打字提示。
 4. 拖拽区：支持把视频直接拖入应用；原创状态插画会在等待、转换与完成时切换反馈。
 5. 转换清单：显示每个文件的大小、任务状态、进度和剩余时间。添加大量视频时该区域会独立滚动，不会被底部操作栏遮挡。
-6. 底部控制区：显示总进度，提供使用说明、开源规则、暂停、取消和开始转换操作。
+6. 底部控制区：显示总进度，提供使用说明、开源规则、更新历史、暂停、取消和开始转换操作。
+
+### v1.1.1 布局优化
+
+- 最大化窗口时，顶部“视频来源”和“输出位置”区域会均衡铺开，不再在“添加视频”按钮右侧留下明显空白。
+- 窗口未最大化时，底部控制区会自动换行，转换清单保留可见滚动空间，避免“清空列表”和任务条目被遮挡。
+- 新增“更新历史”卡片按钮，软件内即可查看最近版本变化。
 
 ### 白天与夜间模式
 
